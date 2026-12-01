@@ -37,8 +37,6 @@ _(none)_
 ## P3 — Backlog
 
 ### Platform
-- [x] [DX] July `sponsor-us.html` copy dropped (owner 261130) — older than `main` and broken (unresolved conflict markers, malformed tags, no donate link). Owner deletes tag `salvage/sponsor-us-july`.
-- [x] [DX] Stale worktrees decided (owner 261130) — `feature/confessional-blob`: uncommitted work committed, worktree kept (row below); `feature/mantle`: worktree removed, branch kept on the remote (row below); `chore/photowall-findings`: rebased for PR #12. Stray `public/audio/` in the main checkout removed (2024 clips are on Vercel Blob, WAV originals in `_org/_LaFinka/Community/BananaRodeo/bananaConfessional/`).
 - [ ] [DX] Migrate toolchain to the 261012 house stack on next touch — ESLint 9 (EOL) → oxlint type-aware, TS 7 strict baseline, pnpm, `pnpm check` gate. Steps: Web Kit v2.0 `VERSIONS.md` § Migrating a v1.0 project
 - [ ] [FEATURE] Migrate the site onto The Threshold (`@finka/threshold`, `workSpace/web_lafinka/packages/threshold/`) — after the simple La Finka site with the Threshold running lands (owner 261005)
 
@@ -57,7 +55,7 @@ _(none)_
 - [ ] [PAGE: testimonials] Testimonials page
 - [ ] [PAGE: loading] Loading page with 1 Minute Parks iframe embed
 - [~] [PAGE: banana-confessional] Audio confessional archive + experience — see docs/explorations/banana-confessional.md. Built on `feature/confessional-blob` (worktree `../web_bananaRodeo-confessional-blob`), not on `main`: rebase (conflicts in `package.json`) and PR. The 2026 band is wired but its clips aren't uploaded or in the manifest yet.
-- [ ] [PAGE: mantle] Mantle v1 — live digital frame over the La Finka mantle — see `docs/explorations/the-mantle.md` on branch `feature/mantle` (remote, no worktree), not on `main`: rebase (conflicts in `image-pipeline.toml`) and PR, or drop the branch.
+- [ ] [PAGE: mantle] **Ship or drop the Mantle frame page** — v1 live digital frame over the La Finka mantle; see `docs/explorations/the-mantle.md` on branch `feature/mantle` (remote, no worktree), not on `main`: rebase (conflicts in `image-pipeline.toml`) and PR, or drop the branch.
 - [ ] [PAGE: bananifestation] Reflective intro + intention ritual UX (standalone page) — see docs/explorations/bananifestation.md
 - [ ] [PAGE: bananifestation] Quantum seed button → ceremonial number reveal (`getQuantumSeed()` abstraction + `crypto` fallback; source access pending)
 
@@ -108,6 +106,8 @@ _(none)_
 
 ## Done
 
+- [x] [DX] July `sponsor-us.html` copy dropped (261130) — older than `main` and broken (unresolved conflict markers, malformed tags, no donate link). Owner deletes tag `salvage/sponsor-us-july`.
+- [x] [DX] Stale worktrees decided (261130) — `feature/confessional-blob`: uncommitted work committed, worktree kept (row below); `feature/mantle`: worktree removed, branch kept on the remote (row below); `chore/photowall-findings`: rebased for PR #12. Stray `public/audio/` in the main checkout removed (2024 clips are on Vercel Blob, WAV originals in `_org/_LaFinka/Community/BananaRodeo/bananaConfessional/`).
 - [x] [DEPLOY] Fix API 500s — added `"type": "module"` to package.json for `@vercel/node@5.x` ESM compat
 - [x] [AUTH] Password-protected route handler working in production
 - [x] [FX] Marquee scrolling — replaced deprecated `<marquee>` with CSS animations
