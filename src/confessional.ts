@@ -6,7 +6,7 @@
  * an inbound transmission — a confession beamed up to the deity.
  *
  * Controls (Hallicrafters-style panel):
- *   Band   — cycle 2024 / 2025 (years with no clips = dead air + static)
+ *   Band   — cycle 2024 / 2025 / 2026 (years with no clips = dead air + static)
  *   Tuner  — retune to the next transmission (white-noise burst + needle slides)
  *   Level  — step the volume
  *   Power  — hold / resume
@@ -20,7 +20,7 @@ import { ConfessionStream, type StreamEvent } from './confession-audio.js';
 import { StaticNoise } from './static-noise.js';
 
 const MANIFEST_URL = '/audio/confessions.json';
-const BANDS = ['2024', '2025'];
+const BANDS = ['2024', '2025', '2026'];
 const LEVELS = [0.33, 0.66, 1.0]; // ascending — each click steps up
 const delay = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 

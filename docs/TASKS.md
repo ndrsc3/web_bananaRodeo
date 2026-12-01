@@ -2,7 +2,7 @@
 <!-- [ ] todo  [~] in-progress  [x] done -->
 <!-- P1=ship-blocker  P2=next-up  P3=someday -->
 
-_Last touched: 2026-06-03_
+_Last touched: 2026-06-30_
 
 ---
 
@@ -51,6 +51,7 @@ _(none)_
 - [ ] [FEATURE] [FX] [EASTER] Implement falling bananas upgrade → `docs/plans/falling-bananas.md`
 
 ### Features & Easter Eggs
+- [ ] [FEATURE] [EASTER] Confessional cloud-map — 2D spatial dish-tuning across a sky of clouds to isolate overlapping confessions (extends the Celestial Uplink rig) — see docs/explorations/confessional-cloud-map.md
 - [ ] [FEATURE] Countdown timer to event
 - [ ] [FEATURE] Winamp-style media player
 - [ ] [FEATURE] Sound event system
