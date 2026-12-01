@@ -170,6 +170,8 @@ Multiple Claude sessions (and the owner across machines) work this repo at once.
 ```bash
 # fast path — branch + folder + node_modules symlink + .vercel copy in one step:
 scripts/new-worktree.sh X           # → feature/X in ../web_bananaRodeo-X, based on origin/main
+scripts/new-worktree.sh --setup DIR # only symlink + copy, into a worktree another tool made (e.g. Paseo)
+#   ^ finds the main checkout from git, so it runs from any worktree
 
 # manual equivalent:
 git fetch origin

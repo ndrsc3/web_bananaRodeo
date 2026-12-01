@@ -1,50 +1,61 @@
 #!/usr/bin/env bash
-# Create a feature worktree with everything needed to run `npx vercel dev`:
-# branch + folder, node_modules symlink, and a copy of the Vercel project
-# link (.vercel/ — gitignored, so fresh worktrees don't have it).
+# Make a feature worktree that can run `npx vercel dev` at once: branch + folder,
+# a node_modules symlink, and a copy of the Vercel link. The dev env lives in
+# .vercel/.env.development.local, so the .vercel copy carries it.
 #
-# Usage: scripts/new-worktree.sh <branch-name> [base-ref]
-#   scripts/new-worktree.sh falling-bananas      → feature/falling-bananas
-#   scripts/new-worktree.sh fix/auth-redirect    → fix/auth-redirect
-#   base-ref defaults to origin/main
+#   scripts/new-worktree.sh <name> [base-ref]   new branch + folder beside the main checkout
+#     falling-bananas    -> feature/falling-bananas in ../web_bananaRodeo-falling-bananas
+#     fix/auth-redirect  -> fix/auth-redirect      in ../web_bananaRodeo-auth-redirect
+#     base-ref defaults to origin/main
+#   scripts/new-worktree.sh --setup <dir>        only link and copy, into a worktree
+#                                                something else made (e.g. a Paseo
+#                                                worktree.setup hook: --setup "$PASEO_WORKTREE_PATH")
+#
+# The main checkout is found from git (the parent of the shared .git), so this
+# works from any worktree, wherever it lives. Ported from Web Kit v2.2.
 set -euo pipefail
 
-NAME="${1:?usage: scripts/new-worktree.sh <branch-name> [base-ref]}"
-BASE="${2:-origin/main}"
+COMMON="$(git rev-parse --path-format=absolute --git-common-dir)"
+MAIN="$(dirname "$COMMON")"   # the primary checkout: source of node_modules and .vercel
 
-# Bare names get the feature/ prefix; full prefixed names pass through.
-case "$NAME" in
-    feature/*|fix/*|chore/*) BRANCH="$NAME" ;;
-    */*) echo "error: unknown branch prefix '${NAME%%/*}' (use feature/, fix/, or chore/)" >&2; exit 1 ;;
-    *) BRANCH="feature/$NAME" ;;
-esac
-
-REPO_ROOT="$(git rev-parse --show-toplevel)"
-PARENT="$(dirname "$REPO_ROOT")"
-MAIN="$PARENT/web_bananaRodeo"   # the primary checkout, source for node_modules + .vercel
-DIR="$PARENT/web_bananaRodeo-${BRANCH#*/}"
-
-[ -e "$DIR" ] && { echo "error: $DIR already exists" >&2; exit 1; }
-
-git -C "$REPO_ROOT" fetch origin
-git -C "$REPO_ROOT" worktree add -b "$BRANCH" "$DIR" "$BASE"
-
-# node_modules: symlink into the main checkout's install. The symlink isn't
-# matched by .gitignore's `node_modules/` (dir pattern), so keep it out of
-# git via the shared exclude file.
-ln -s "$MAIN/node_modules" "$DIR/node_modules"
-EXCLUDE="$(git -C "$REPO_ROOT" rev-parse --path-format=absolute --git-common-dir)/info/exclude"
-grep -qx "node_modules" "$EXCLUDE" 2>/dev/null || echo "node_modules" >> "$EXCLUDE"
-
-# Vercel project link + cached dev env. Copy, don't symlink — vercel writes
-# build cache into .vercel/, and concurrent dev servers shouldn't share it.
-if [ -d "$MAIN/.vercel" ]; then
-    cp -R "$MAIN/.vercel" "$DIR/.vercel"
+if [ "${1:-}" = "--setup" ]; then
+    DIR="${2:?usage: scripts/new-worktree.sh --setup <worktree-dir>}"
+    DIR="$(cd "$DIR" && pwd)"
+    BRANCH="$(git -C "$DIR" branch --show-current)"
 else
-    echo "warn: $MAIN/.vercel not found — run 'npx vercel link' in the new worktree before 'vercel dev'" >&2
+    NAME="${1:?usage: scripts/new-worktree.sh <name> [base-ref] | --setup <dir>}"
+    BASE="${2:-origin/main}"
+    case "$NAME" in
+        feature/*|fix/*|chore/*) BRANCH="$NAME" ;;
+        */*) echo "error: unknown branch prefix '${NAME%%/*}' (use feature/, fix/ or chore/)" >&2; exit 1 ;;
+        *) BRANCH="feature/$NAME" ;;
+    esac
+    DIR="$(dirname "$MAIN")/$(basename "$MAIN")-${BRANCH#*/}"
+    [ -e "$DIR" ] && { echo "error: $DIR already exists" >&2; exit 1; }
+    if git -C "$MAIN" remote get-url origin >/dev/null 2>&1; then git -C "$MAIN" fetch origin; fi
+    git -C "$MAIN" worktree add -b "$BRANCH" "$DIR" "$BASE"
+fi
+
+[ "$DIR" = "$MAIN" ] && { echo "error: $DIR is the main checkout" >&2; exit 1; }
+
+# node_modules: a symlink into the main checkout's install. .gitignore's
+# `node_modules/` matches directories only, so keep the symlink out of git
+# through the shared exclude file.
+if [ -d "$MAIN/node_modules" ]; then
+    [ -e "$DIR/node_modules" ] || ln -s "$MAIN/node_modules" "$DIR/node_modules"
+    grep -qx "node_modules" "$COMMON/info/exclude" 2>/dev/null || echo "node_modules" >> "$COMMON/info/exclude"
+else
+    echo "warn: $MAIN/node_modules missing - run 'npm install' in the main checkout first" >&2
+fi
+
+# Vercel link + dev env (.vercel/.env.development.local): a copy, not a symlink.
+# vercel writes build cache into .vercel/, and concurrent dev servers shouldn't share it.
+if [ -d "$MAIN/.vercel" ]; then
+    [ -e "$DIR/.vercel" ] || cp -R "$MAIN/.vercel" "$DIR/.vercel"
+else
+    echo "warn: $MAIN/.vercel missing - run 'npx vercel link' in the worktree before 'vercel dev'" >&2
 fi
 
 echo
-echo "Worktree ready: $DIR  (branch $BRANCH from $BASE)"
-echo "  cd $DIR"
-echo "  npx vercel dev    # use --listen 3001 if another dev server holds port 3000"
+echo "Worktree ready: $DIR  (branch ${BRANCH:-detached})"
+echo "  cd $DIR && npm run dev:check    # second dev server at once: npx vercel dev --listen 3001"

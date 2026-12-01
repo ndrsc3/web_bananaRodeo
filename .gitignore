@@ -37,3 +37,6 @@ Thumbs.db
 
 # runtime-load gate scratch (npm run smoke)
 .smoke/
+
+# Claude Code per-machine settings
+.claude/settings.local.json
