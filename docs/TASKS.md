@@ -5,7 +5,7 @@ Status: active
 <!-- [ ] todo  [~] in-progress  [x] done -->
 <!-- P1=ship-blocker  P2=next-up  P3=someday -->
 
-_Last touched: 2026-08-23_
+_Last touched: 2026-11-30_
 
 ---
 
@@ -33,8 +33,8 @@ _(none)_
 ## P3 — Backlog
 
 ### Platform
-- [ ] [DX] Land or drop the July `sponsor-us.html` edits — the parked stash was already gone by 261129, with no stash commit left. The only surviving piece is a July copy of `pages/sponsor-us.html` (differs from `main`), pinned as local tag `salvage/sponsor-us-july` so `git gc` keeps it: `git show salvage/sponsor-us-july > /tmp/sponsor-july.html`. The `thebananacard.html` edits and the two explorations (`playhtml.md`, `reviews-section.md`) were not found and are presumed lost. Land the sponsor page on its own branch, or drop it with `git tag -d salvage/sponsor-us-july`
-- [ ] [DX] **Decide the three stale worktrees: merge, salvage or remove** — `web_bananaRodeo-confessional-blob` (uncommitted edits to `docs/TASKS.md`, `image-pipeline.toml`, `src/confessional.ts`), `-mantle`, `-photowall-findings`; last commits June and August 2026. The Projects Board skips worktrees since 261108, so nothing surfaces them (owner 261108)
+- [x] [DX] July `sponsor-us.html` copy dropped (owner 261130) — older than `main` and broken (unresolved conflict markers, malformed tags, no donate link). Owner deletes tag `salvage/sponsor-us-july`.
+- [x] [DX] Stale worktrees decided (owner 261130) — `feature/confessional-blob`: uncommitted work committed, worktree kept (row below); `feature/mantle`: worktree removed, branch kept on the remote (row below); `chore/photowall-findings`: rebased for PR #12. Stray `public/audio/` in the main checkout removed (2024 clips are on Vercel Blob, WAV originals in `_org/_LaFinka/Community/BananaRodeo/bananaConfessional/`).
 - [ ] [DX] Migrate toolchain to the 261012 house stack on next touch — ESLint 9 (EOL) → oxlint type-aware, TS 7 strict baseline, pnpm, `pnpm check` gate. Steps: Web Kit v2.0 `VERSIONS.md` § Migrating a v1.0 project
 - [ ] [FEATURE] Migrate the site onto The Threshold (`@finka/threshold`, `workSpace/web_lafinka/packages/threshold/`) — after the simple La Finka site with the Threshold running lands (owner 261005)
 
@@ -52,7 +52,8 @@ _(none)_
 - [ ] [PAGE: banana-meditation] "We're Not Loading - This is a forced meditation" loading screen
 - [ ] [PAGE: testimonials] Testimonials page
 - [ ] [PAGE: loading] Loading page with 1 Minute Parks iframe embed
-- [ ] [PAGE: banana-confessional] Audio confessional archive + experience — see docs/explorations/banana-confessional.md
+- [~] [PAGE: banana-confessional] Audio confessional archive + experience — see docs/explorations/banana-confessional.md. Built on `feature/confessional-blob` (worktree `../web_bananaRodeo-confessional-blob`), not on `main`: rebase (conflicts in `package.json`) and PR. The 2026 band is wired but its clips aren't uploaded or in the manifest yet.
+- [ ] [PAGE: mantle] Mantle v1 — live digital frame over the La Finka mantle — see `docs/explorations/the-mantle.md` on branch `feature/mantle` (remote, no worktree), not on `main`: rebase (conflicts in `image-pipeline.toml`) and PR, or drop the branch.
 - [ ] [PAGE: bananifestation] Reflective intro + intention ritual UX (standalone page) — see docs/explorations/bananifestation.md
 - [ ] [PAGE: bananifestation] Quantum seed button → ceremonial number reveal (`getQuantumSeed()` abstraction + `crypto` fallback; source access pending)
 
