@@ -24,7 +24,7 @@ _(none)_
 - [x] [PAGE: photowall] Random image selection from pool — manifest-driven random subset (22) on a salon-hang wall + Rehang reshuffle + empty state. Add photos: drop into `_inbox/images/web_bananaRodeo/photowall/`, run `python knowledge/tools/process-images.py workSpace/web_bananaRodeo` (underScore image pipeline)
   - Originals live in `_org/_LaFinka/Media/BananaRodeo/<year>/photowall/` (+ `mantle-JCP/`, `champion/`, `mantle-backdrop/`); sponsor logos in `_org/_LaFinka/Community/BananaRodeo/Brand/Sponsors-2026/`. The `image-pipeline.toml` target sets `intake_root = "_org/_LaFinka/Media"`, so `--drain` is refused there.
 - [x] [PAGE: photowall] Picture frame layout + positioning — aspect-true JS masonry (no crop), realistic plaster wall, two switchable frame themes (mid-century wood / ornamental brass), hand-hung tilt + hover-straighten. Frame styles are graduation candidates → `components/` if reused elsewhere.
-- [ ] [PAGE: gbbits] Church music/ambient audio
+- [ ] [PAGE: gbbits] Church music/ambient audio — e.g. Handel's *Messiah*, the Hallelujah chorus
 - [ ] [CURSOR] Custom banana cursor image asset
 - [ ] [CURSOR] Tiny bananas emoji trail
 - [ ] [DX] Make `api/` type-clean, then add it to `tsconfig.json` `include` so `npm run check` typechecks it. Today it has 25 errors, all TS2322: handlers typed `void` that `return res.status(…)`. `smoke` already proves every function loads; this would catch type bugs too.
@@ -49,6 +49,8 @@ _(none)_
 
 ### Pages Not Yet Built
 - [ ] [PAGE: digital-analogue-archive] 2D image library + PDF linking
+- [ ] [PAGE: digital-analogue-archive] Decide what the library hosts, and whether it crosslinks to La Finka's digital library
+- [ ] [PAGE: characters] MySpace/OnlyFans-style profile pages for the characters — Stephanos, Chef Mor, John Robinson, Jenny, Strawberry
 - [ ] [PAGE: gbbits] Renaissance Banana Deity artwork + affirmations
 - [ ] [PAGE: banana-meditation] Guided peeling animation + scrolling poem — see docs/explorations/banana-meditation.md
 - [ ] [PAGE: banana-meditation] One-minute meditation timer
