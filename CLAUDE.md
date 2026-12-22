@@ -204,6 +204,8 @@ Running dev servers in two worktrees at once: give the second one its own port �
 7. **Verify production:** the deploy finishes, `https://www.banana.rodeo` returns 200, and the GET APIs answer (`/api/banana-counter` returns `{"total":…}`).
 8. **Clean up:** remove the worktree and local branch, and `git -C ../web_bananaRodeo pull --ff-only`.
 
+Data stores, traps and debugging a 500: `_underScore/knowledge/vercel-app-kit/README.md`.
+
 **When a second developer joins:** the ruleset moves to 1 required approval, so each PR is approved by the other person (GitHub won't let an account approve its own PR), and a dev KV store goes in first, so previews stop writing to production data (`docs/TASKS.md`).
 
 ## Decisions
@@ -248,6 +250,6 @@ KV credentials live in the Vercel project (dashboard), not in the repo — there
 
 `.env.example` names the keys the code needs: `KV_REST_API_URL`, `KV_REST_API_TOKEN` (read by `@vercel/kv`) and `SITE_PASSWORD` (`api/auth.ts`). The project also holds `KV_URL`, `REDIS_URL`, `KV_REST_API_READ_ONLY_TOKEN` and `BLOB_*`.
 
-**There is no dev store.** The KV variables are the same in Production, Preview and Development, so `vercel dev` and every preview read and write production data. This is a deliberate choice for now (`_underScore/work/plans/active/261020-vercel-app-dev-process.md`, D4). Don't run data-writing tests here. When a change touches data, add a second free Upstash database for Development + Preview first.
+**There is no dev store.** The KV variables are the same in Production, Preview and Development, so `vercel dev` and every preview read and write production data. This is a deliberate choice for now (`_underScore/work/plans/implemented/261020-vercel-app-dev-process.md`, D4; the rule: `_underScore/knowledge/vercel-app-kit/README.md` § Data stores). Don't run data-writing tests here. When a change touches data, add a second free Upstash database for Development + Preview first.
 
 `.vercel/` is gitignored, so fresh clones and new worktrees start unlinked — that's why `vercel dev` prompts to link until the directory is linked or copied.
