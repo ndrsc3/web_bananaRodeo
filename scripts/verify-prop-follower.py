@@ -8,7 +8,7 @@ into ui-smoke the day it grows a hover/pointerMove step.
 
 Run (needs playwright — underScore's tools venv has it):
     npm run build
-    ~/_underScore/knowledge/tools/.venv/bin/python scripts/verify-prop-follower.py dist
+    ~/_underScore/.venv/bin/python scripts/verify-prop-follower.py dist
 
 Serves dist/ statically, so /api/* 404s are expected and excluded — the same
 gap that makes `vite preview` break the password gate. Use `vercel dev` for
