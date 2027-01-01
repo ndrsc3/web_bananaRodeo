@@ -17,7 +17,6 @@ _(none)_
 
 ## P2 — Next Up
 
-- [ ] [BUG] [PROD] **`/src/main.js` 404s on every page that injects the footer** — `public/templates/footer.html:26` has `<script src="/src/main.js" type="module">`, but `public/` is copied verbatim by Vite, so that path is never emitted and the request 404s **in production today** (`curl https://www.banana.rodeo/src/main.js` → 404). Every footer-injecting page pays a failed request + a console error, and whatever that tag was meant to load does not run. Decide whether the tag is redundant (pages already load their own entry) or whether something is silently missing. Found 260826 by the desktop UI smoke run.
 - [ ] [BUG] [PAGE: photowall] [CURSOR] **Portrait photos barely scale the worn prop** — `REFERENCE_WIDTH` in `src/prop-cursor.ts` scales off the photo's *width*, but a portrait photo in the lightbox is *height*-constrained: a 556×828 photo clamps to `MIN_SCALE` and wears a 75px prop, against ~147px on a 1236px-wide landscape. Faces are not smaller in portrait shots, so this is backwards. Candidate: scale off height, off the smaller dimension, or off area. Measured 260826.
 - [ ] [BUG] [DX] **`src/cursor.ts` `destroy()` cleans up nothing** — it queries `style[data-cursor-${this.containerElement.id}]`, an attribute it never sets, so neither the injected `cursor: none !important` style element nor the trail elements are removed. Latent today (**nothing calls `destroy()`**), but the system is live on 10+ pages via `[data-cursor-config]`, so it bites the first time an instance is torn down or a second one is created. Note it is unrelated to `src/prop-cursor.ts` (photowall does not opt into `cursor.ts`).
 
@@ -109,6 +108,7 @@ _(none)_
 
 ## Done
 
+- [x] [BUG] [PROD] **`/src/main.js` 404s on every page that injects the footer** (261231) — the tag was redundant and is gone: every page with the footer loads `src/main.ts` itself, hit counter included. `scripts/verify-prop-follower.py` passes, 21 of 21.
 - [x] [DX] July `sponsor-us.html` copy dropped (261130) — older than `main` and broken (unresolved conflict markers, malformed tags, no donate link). Owner deletes tag `salvage/sponsor-us-july`.
 - [x] [DX] Stale worktrees decided (261130) — `feature/confessional-blob`: uncommitted work committed, worktree kept (row below); `feature/mantle`: worktree removed, branch kept on the remote (row below); `chore/photowall-findings`: rebased for PR #12. Stray `public/audio/` in the main checkout removed (2024 clips are on Vercel Blob, WAV originals in `_org/_LaFinka/Community/BananaRodeo/bananaConfessional/`).
 - [x] [DEPLOY] Fix API 500s — added `"type": "module"` to package.json for `@vercel/node@5.x` ESM compat
